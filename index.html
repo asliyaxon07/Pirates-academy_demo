@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pirate Academy — Mathematics Adventure</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ═══════════════════ AUTH SCREENS ═══════════════════ -->
+  <section id="auth-screen" class="screen active">
+    <div class="login-bg">
+      <div class="ocean"></div>
+      <div class="ship-illustration" aria-hidden="true">
+        <svg viewBox="0 0 400 200" class="ship-svg">
+          <ellipse cx="200" cy="170" rx="180" ry="20" fill="rgba(255,255,255,0.15)"/>
+          <path d="M80 140 Q200 120 320 140 L300 155 Q200 145 100 155 Z" fill="#5c3d2e"/>
+          <rect x="120" y="80" width="160" height="60" rx="4" fill="#8b5a3c"/>
+          <path d="M200 80 L200 30 L260 80 Z" fill="#12355b"/>
+          <rect x="195" y="30" width="10" height="50" fill="#5c3d2e"/>
+          <path d="M205 35 Q280 20 290 70 L205 70 Z" fill="rgba(255,255,255,0.9)" opacity="0.85"/>
+          <circle cx="250" cy="100" r="8" fill="#f4b942"/>
+          <circle cx="150" cy="100" r="8" fill="#f4b942"/>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Login -->
+    <div id="login-view" class="auth-view active">
+      <div class="auth-left">
+        <div class="brand">
+          <span class="compass-deco" aria-hidden="true">🧭</span>
+          <h1>Pirate Academy</h1>
+          <p class="tagline">Every solved problem reveals another piece of the treasure.</p>
+          <p class="auth-desc">Collect map pieces, solve challenges and find the treasure!</p>
+        </div>
+      </div>
+      <div class="auth-right">
+        <div class="auth-card glass fade-in">
+          <div class="auth-icon">🧭</div>
+          <h2>Welcome back, Captain!</h2>
+          <form id="login-form">
+            <div class="input-group">
+              <span class="input-icon">👤</span>
+              <input type="text" id="login-name" placeholder="Your name" required autocomplete="username">
+            </div>
+            <div class="input-group">
+              <span class="input-icon">🔒</span>
+              <input type="password" id="login-password" placeholder="Password" required autocomplete="current-password">
+            </div>
+            <button type="submit" class="btn btn-primary btn-ripple">Set Sail ⚓</button>
+          </form>
+          <p class="auth-switch">New here? <a href="#" id="show-register">Create an account</a></p>
+          <p class="auth-switch teacher-link"><a href="#" id="show-teacher-login">Teacher Login</a></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Register -->
+    <div id="register-view" class="auth-view">
+      <div class="auth-left">
+        <div class="brand">
+          <span class="compass-deco">⚓</span>
+          <h1>Join the Crew</h1>
+          <p class="tagline">Every solved problem reveals another piece of the treasure.</p>
+        </div>
+      </div>
+      <div class="auth-right">
+        <div class="auth-card glass fade-in">
+          <div class="auth-icon">🏴‍☠️</div>
+          <h2>Create Your Account</h2>
+          <form id="register-form">
+            <div class="input-group">
+              <span class="input-icon">👤</span>
+              <input type="text" id="reg-name" placeholder="Captain name" required>
+            </div>
+            <div class="input-group">
+              <span class="input-icon">🔒</span>
+              <input type="password" id="reg-password" placeholder="Password" required>
+            </div>
+            <div class="input-group">
+              <span class="input-icon">🔒</span>
+              <input type="password" id="reg-confirm" placeholder="Confirm password" required>
+            </div>
+            <label class="field-label">Choose your avatar</label>
+            <div class="avatar-picker" id="avatar-picker"></div>
+            <button type="submit" class="btn btn-primary btn-ripple">Save &amp; Board Ship</button>
+          </form>
+          <p class="auth-switch">Already a captain? <a href="#" id="show-login">Sign in</a></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Teacher Login -->
+    <div id="teacher-login-view" class="auth-view">
+      <div class="auth-left">
+        <div class="brand">
+          <span class="compass-deco">📋</span>
+          <h1>Teacher Portal</h1>
+          <p class="tagline">Guide your crew to mathematical treasure.</p>
+        </div>
+      </div>
+      <div class="auth-right">
+        <div class="auth-card glass fade-in">
+          <div class="auth-icon">🎓</div>
+          <h2>Administrator Access</h2>
+          <form id="teacher-login-form">
+            <div class="input-group">
+              <span class="input-icon">👤</span>
+              <input type="text" id="teacher-name" placeholder="Username" required autocomplete="username">
+            </div>
+            <div class="input-group">
+              <span class="input-icon">🔒</span>
+              <input type="password" id="teacher-password" placeholder="Password" required autocomplete="current-password">
+            </div>
+            <button type="submit" class="btn btn-primary btn-ripple">Enter Teacher Panel</button>
+          </form>
+          <p class="auth-switch"><a href="#" id="back-to-login">← Back to student login</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════ STUDENT APP ═══════════════════ -->
+  <section id="student-app" class="screen">
+    <aside class="sidebar" id="student-sidebar">
+      <div class="sidebar-brand">
+        <span class="sidebar-logo">🧭</span>
+        <span class="sidebar-title">Pirate Academy</span>
+      </div>
+      <nav class="sidebar-nav">
+        <button class="nav-item active" data-page="home"><span class="nav-icon">🏠</span><span class="nav-label">Home</span></button>
+        <button class="nav-item" data-page="map"><span class="nav-icon">🗺️</span><span class="nav-label">Treasure Map</span></button>
+        <button class="nav-item" data-page="collection"><span class="nav-icon">💎</span><span class="nav-label">Collection</span></button>
+        <button class="nav-item" data-page="grades"><span class="nav-icon">📊</span><span class="nav-label">Grades</span></button>
+        <button class="nav-item" data-page="missions"><span class="nav-icon">⚔️</span><span class="nav-label">Missions</span></button>
+        <button class="nav-item" data-page="profile"><span class="nav-icon">👤</span><span class="nav-label">Profile</span></button>
+        <button class="nav-item treasure-nav hidden" data-page="treasure" id="treasure-nav"><span class="nav-icon">🏆</span><span class="nav-label">Final Treasure</span></button>
+        <button class="nav-item nav-logout" id="student-logout"><span class="nav-icon">🚪</span><span class="nav-label">Logout</span></button>
+      </nav>
+    </aside>
+
+    <main class="main-content">
+      <header class="app-header">
+        <button class="mobile-menu-btn" id="student-menu-btn" aria-label="Open menu">☰</button>
+        <div class="header-greeting">
+          <h2 id="student-greeting">Ahoy, Captain!</h2>
+          <p id="student-subgreeting">Ready for today's adventure?</p>
+        </div>
+        <div class="header-actions">
+          <button class="icon-btn" aria-label="Notifications">🔔</button>
+          <div class="header-avatar" id="header-avatar"></div>
+        </div>
+      </header>
+
+      <!-- Home -->
+      <div class="page active" id="page-home">
+        <div class="captain-banner glass slide-up" id="captain-banner">
+          <div class="banner-icon">📢</div>
+          <div class="banner-content">
+            <h3>Captain's Message</h3>
+            <p id="captain-message-text">All hands on deck — check today's mission below!</p>
+          </div>
+        </div>
+
+        <div class="today-mission-hero glass slide-up" id="today-mission-hero">
+          <div class="mission-hero-header">
+            <span class="mission-badge">🏴‍☠️ TODAY'S PIRATE MISSION</span>
+          </div>
+          <div id="today-mission-content"></div>
+        </div>
+
+        <div class="homework-card glass slide-up" id="homework-card">
+          <h3>📚 Homework</h3>
+          <div id="homework-mission-content"></div>
+        </div>
+
+        <div class="stats-row">
+          <div class="stat-card glass slide-up" style="--delay:0.05s">
+            <div class="stat-icon gold">🏅</div>
+            <div class="stat-info">
+              <span class="stat-label">Rank</span>
+              <span class="stat-value" id="home-rank">—</span>
+            </div>
+          </div>
+          <div class="stat-card glass slide-up" style="--delay:0.1s">
+            <div class="stat-icon blue">🗺️</div>
+            <div class="stat-info">
+              <span class="stat-label">Map Progress</span>
+              <span class="stat-value" id="home-map">—</span>
+            </div>
+          </div>
+          <div class="stat-card glass slide-up" style="--delay:0.15s">
+            <div class="stat-icon green">💎</div>
+            <div class="stat-info">
+              <span class="stat-label">Artifacts</span>
+              <span class="stat-value" id="home-artifacts">—</span>
+            </div>
+          </div>
+        </div>
+        <div class="home-grid">
+          <div class="card glass slide-up" style="--delay:0.2s">
+            <h3>Mission Progress</h3>
+            <div id="home-mission-preview"></div>
+            <div class="progress-wrap">
+              <div class="progress-bar"><div class="progress-fill" id="home-mission-bar"></div></div>
+              <span class="progress-text" id="home-mission-pct">0%</span>
+            </div>
+            <div class="card-deco parrot-deco" aria-hidden="true">🦜</div>
+          </div>
+          <div class="card glass slide-up" style="--delay:0.25s">
+            <h3>Recent Rewards</h3>
+            <ul class="reward-list" id="home-rewards"></ul>
+          </div>
+        </div>
+        <div class="desk-deco" aria-hidden="true">
+          <span>🔭</span><span>🧭</span><span>🪙</span><span>🪙</span>
+        </div>
+      </div>
+
+      <!-- Treasure Map -->
+      <div class="page" id="page-map">
+        <div class="page-header">
+          <h2>Treasure Map</h2>
+          <span class="badge" id="map-counter">0 / 15 pieces</span>
+        </div>
+        <div class="map-container">
+          <div class="map-inner treasure-map-scene" id="treasure-map">
+            <img src="images/treasure-map-v2.png" alt="Treasure Map" class="map-background">
+            <div class="map-fog-layer" id="map-fog-layer"></div>
+            <div class="map-levels" id="map-levels"></div>
+            <div class="map-legend">
+              <span><span class="legend-dot collected"></span> Discovered</span>
+              <span><span class="legend-dot current"></span> Current Lesson</span>
+              <span><span class="legend-dot locked"></span> Hidden by Fog</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Collection -->
+      <div class="page" id="page-collection">
+        <div class="page-header">
+          <h2>My Collection</h2>
+        </div>
+        <div class="filter-tabs" id="collection-filters"></div>
+        <div class="collection-layout">
+          <div class="artifact-grid" id="artifact-grid"></div>
+          <div class="artifact-detail parchment glass" id="artifact-detail">
+            <p class="detail-placeholder">Select an artifact to view details</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Grades -->
+      <div class="page" id="page-grades">
+        <div class="page-header"><h2>My Progress</h2></div>
+        <div class="grades-layout">
+          <div class="grades-cards" id="grades-cards"></div>
+          <div class="grades-quote parchment glass">
+            <div class="wheel-deco">☸</div>
+            <blockquote>"Mathematics is the compass that guides us to treasure."</blockquote>
+            <cite>— Captain's Log</cite>
+          </div>
+        </div>
+      </div>
+
+      <!-- Missions -->
+      <div class="page" id="page-missions">
+        <div class="page-header"><h2>Today's Missions</h2></div>
+        <div class="missions-layout">
+          <div class="missions-list card glass" id="missions-list"></div>
+          <div class="missions-teaser">
+            <div class="floating-chest">📦</div>
+            <p>Complete all missions to earn bonus rewards!</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Profile -->
+      <div class="page" id="page-profile">
+        <div class="profile-header card glass slide-up">
+          <div class="profile-avatar-lg" id="profile-avatar"></div>
+          <div class="profile-info">
+            <h2 id="profile-name">—</h2>
+            <p class="profile-rank" id="profile-rank">—</p>
+            <div class="progress-wrap">
+              <div class="progress-bar"><div class="progress-fill" id="profile-rank-bar"></div></div>
+              <span class="progress-text" id="profile-rank-pct">0% to Next Rank</span>
+            </div>
+          </div>
+        </div>
+        <div class="profile-stats" id="profile-stats"></div>
+        <p class="profile-joined" id="profile-joined"></p>
+      </div>
+
+      <!-- Final Treasure -->
+      <div class="page" id="page-treasure">
+        <div class="treasure-scene">
+          <div class="treasure-content glass fade-in">
+            <h2>The Final Treasure</h2>
+            <p>Decode the secret symbols from your artifacts and enter the password.</p>
+            <div class="chest-illustration" id="treasure-chest">📦</div>
+            <div class="password-inputs" id="password-inputs"></div>
+            <button class="btn btn-accent btn-ripple" id="unlock-treasure">Unlock Treasure 🔓</button>
+            <p class="treasure-hint" id="treasure-hint">Check your Collection for secret symbols.</p>
+          </div>
+        </div>
+        <div class="celebration hidden" id="celebration">
+          <div class="confetti-container" id="confetti"></div>
+          <div class="celebration-content">
+            <h1>🎉 Congratulations, Captain! 🎉</h1>
+            <p>You've unlocked the legendary treasure!</p>
+            <div class="coins-fly">🪙🪙🪙🪙🪙</div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <nav class="bottom-nav" id="student-bottom-nav">
+      <button class="bottom-nav-item active" data-page="home">🏠<span>Home</span></button>
+      <button class="bottom-nav-item" data-page="map">🗺️<span>Map</span></button>
+      <button class="bottom-nav-item" data-page="collection">💎<span>Items</span></button>
+      <button class="bottom-nav-item" data-page="grades">📊<span>Grades</span></button>
+      <button class="bottom-nav-item" data-page="profile">👤<span>Profile</span></button>
+    </nav>
+  </section>
+
+  <!-- ═══════════════════ TEACHER APP ═══════════════════ -->
+  <section id="teacher-app" class="screen">
+    <aside class="sidebar teacher-sidebar">
+      <div class="sidebar-brand">
+        <span class="sidebar-logo">🎓</span>
+        <span class="sidebar-title">Teacher Panel</span>
+      </div>
+      <nav class="sidebar-nav">
+        <button class="nav-item active" data-tpage="dashboard"><span class="nav-icon">📊</span><span class="nav-label">Dashboard</span></button>
+        <button class="nav-item" data-tpage="students"><span class="nav-icon">👥</span><span class="nav-label">Students</span></button>
+        <button class="nav-item" data-tpage="daily-missions"><span class="nav-icon">🎯</span><span class="nav-label">Daily Missions</span><span class="nav-badge hidden" id="missions-pending-badge">0</span></button>
+        <button class="nav-item" data-tpage="rewards"><span class="nav-icon">🪙</span><span class="nav-label">Rewards</span></button>
+        <button class="nav-item" data-tpage="grades"><span class="nav-icon">📝</span><span class="nav-label">Grades</span></button>
+        <button class="nav-item" data-tpage="settings"><span class="nav-icon">⚙️</span><span class="nav-label">Settings</span></button>
+        <button class="nav-item nav-logout" id="teacher-logout"><span class="nav-icon">🚪</span><span class="nav-label">Logout</span></button>
+      </nav>
+    </aside>
+
+    <main class="main-content">
+      <header class="app-header">
+        <div class="header-greeting">
+          <h2 id="teacher-header-title">Teacher Dashboard</h2>
+          <p id="teacher-header-sub">Manage your crew's progress</p>
+        </div>
+        <div class="header-actions">
+          <button class="btn btn-ghost btn-sm notification-btn" id="teacher-notifications" title="Pending submissions">
+            🔔<span class="notif-count hidden" id="teacher-notif-count">0</span>
+          </button>
+          <button class="btn btn-primary btn-sm" id="quick-add-reward">+ Add Reward</button>
+        </div>
+      </header>
+
+      <!-- Dashboard -->
+      <div class="tpage active" id="tpage-dashboard">
+        <div class="dashboard-grid">
+          <div class="quick-mission-widget card glass" id="quick-mission-widget">
+            <h3>Today's Mission</h3>
+            <div id="quick-mission-body"></div>
+          </div>
+          <div class="dashboard-stats" id="dashboard-stats"></div>
+        </div>
+        <div class="card glass captain-message-editor">
+          <h3>📢 Captain's Message</h3>
+          <p class="text-muted">This announcement appears at the top of every student's home page.</p>
+          <textarea id="captain-message-input" class="text-input textarea" rows="3" placeholder="Tomorrow is Quiz Day. Don't forget your notebook!"></textarea>
+          <button class="btn btn-primary btn-sm" id="save-captain-message">Save Message</button>
+        </div>
+      </div>
+
+      <!-- Students -->
+      <div class="tpage" id="tpage-students">
+        <div class="toolbar">
+          <div class="search-box">
+            <span>🔍</span>
+            <input type="text" id="student-search" placeholder="Search students...">
+          </div>
+          <button class="btn btn-primary btn-sm" id="add-student-btn">+ Add Student</button>
+        </div>
+        <div class="table-wrap card glass">
+          <table class="data-table" id="students-table">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Map</th>
+                <th>Artifacts</th>
+                <th>Homework</th>
+                <th>Attendance</th>
+                <th>Quiz</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="students-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Daily Missions -->
+      <div class="tpage" id="tpage-daily-missions">
+        <div class="missions-page-header">
+          <div class="missions-tabs">
+            <button class="missions-tab active" data-mtab="active">Active Missions</button>
+            <button class="missions-tab" data-mtab="pending">Pending Submissions<span class="tab-badge hidden" id="pending-tab-badge">0</span></button>
+          </div>
+          <button class="btn btn-primary btn-floating" id="create-mission-btn">+ Create Mission</button>
+        </div>
+        <div class="missions-tab-panel active" id="mtab-active">
+          <div class="mission-cards-grid" id="teacher-mission-cards"></div>
+        </div>
+        <div class="missions-tab-panel" id="mtab-pending">
+          <div class="submissions-list" id="pending-submissions-list"></div>
+        </div>
+      </div>
+
+      <!-- Rewards -->
+      <div class="tpage" id="tpage-rewards">
+        <div class="card glass">
+          <h3>Reward Management</h3>
+          <p>Select a student and assign artifacts, map pieces, or update grades from the Students page. Use the quick actions below.</p>
+          <button class="btn btn-primary" id="open-reward-modal">Open Add Reward</button>
+        </div>
+      </div>
+
+      <!-- Grades -->
+      <div class="tpage" id="tpage-grades">
+        <div class="card glass">
+          <h3>Grades Overview</h3>
+          <div class="quiz-stats" id="quiz-stats"></div>
+        </div>
+        <div class="reports-grid" id="reports-grid" style="margin-top:1.25rem"></div>
+      </div>
+
+      <!-- Settings -->
+      <div class="tpage" id="tpage-settings">
+        <div class="card glass">
+          <h3>Treasure Password Configuration</h3>
+          <p class="text-muted">Assign a secret letter to each artifact. Students see symbols (not letters) when all map pieces are collected.</p>
+          <div class="settings-grid" id="artifact-letters-settings"></div>
+          <label class="field-label">Treasure Password (letters only)</label>
+          <input type="text" id="treasure-password-input" class="text-input" maxlength="12" placeholder="e.g. ANCHOR">
+          <button class="btn btn-primary" id="save-settings">Save Settings</button>
+        </div>
+      </div>
+    </main>
+
+    <nav class="bottom-nav teacher-bottom-nav">
+      <button class="bottom-nav-item active" data-tpage="dashboard">📊<span>Home</span></button>
+      <button class="bottom-nav-item" data-tpage="students">👥<span>Students</span></button>
+      <button class="bottom-nav-item" data-tpage="daily-missions">🎯<span>Missions</span></button>
+      <button class="bottom-nav-item" data-tpage="rewards">🪙<span>Rewards</span></button>
+      <button class="bottom-nav-item" data-tpage="settings">⚙️<span>Settings</span></button>
+    </nav>
+  </section>
+
+  <!-- ═══════════════════ MODALS ═══════════════════ -->
+  <div class="modal-overlay hidden" id="modal-overlay">
+    <!-- Add Reward Modal -->
+    <div class="modal hidden" id="reward-modal">
+      <div class="modal-header">
+        <h3>Add Reward</h3>
+        <button class="modal-close" data-close>&times;</button>
+      </div>
+      <div class="modal-body">
+        <label class="field-label">Student</label>
+        <select id="reward-student" class="text-input"></select>
+        <label class="field-label">Artifact</label>
+        <div class="artifact-select-grid" id="reward-artifacts"></div>
+        <label class="field-label">Reason</label>
+        <select id="reward-reason" class="text-input">
+          <option value="Homework">Homework</option>
+          <option value="Attendance">Attendance</option>
+          <option value="Participation">Participation</option>
+          <option value="Quiz">Quiz</option>
+          <option value="Custom">Custom</option>
+        </select>
+        <input type="text" id="reward-custom-reason" class="text-input hidden" placeholder="Custom reason">
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-ghost" data-close>Cancel</button>
+        <button class="btn btn-primary" id="save-reward">Save Reward</button>
+      </div>
+    </div>
+
+    <!-- Student Profile Modal (Teacher) -->
+    <div class="modal modal-lg hidden" id="student-profile-modal">
+      <div class="modal-header">
+        <h3 id="sp-modal-title">Student Profile</h3>
+        <button class="modal-close" data-close>&times;</button>
+      </div>
+      <div class="modal-body" id="student-profile-body"></div>
+    </div>
+
+    <!-- Add Student Modal -->
+    <div class="modal hidden" id="add-student-modal">
+      <div class="modal-header">
+        <h3>Add Student</h3>
+        <button class="modal-close" data-close>&times;</button>
+      </div>
+      <div class="modal-body">
+        <label class="field-label">Name</label>
+        <input type="text" id="new-student-name" class="text-input">
+        <label class="field-label">Password</label>
+        <input type="password" id="new-student-pass" class="text-input">
+        <label class="field-label">Avatar</label>
+        <div class="avatar-picker" id="new-student-avatars"></div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-ghost" data-close>Cancel</button>
+        <button class="btn btn-primary" id="save-new-student">Add Student</button>
+      </div>
+    </div>
+
+    <!-- Create / Edit Mission Modal -->
+    <div class="modal modal-lg hidden" id="mission-modal">
+      <div class="modal-header">
+        <h3 id="mission-modal-title">Create Mission</h3>
+        <button class="modal-close" data-close>&times;</button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="edit-mission-id">
+        <label class="field-label">Mission Title</label>
+        <input type="text" id="mission-title" class="text-input" placeholder="Homework #3, Pirate Challenge...">
+        <label class="field-label">Mission Description</label>
+        <textarea id="mission-description" class="text-input textarea" rows="4" placeholder="Solve exercises 12–20. Show your work..."></textarea>
+        <label class="field-label">Mission Type</label>
+        <select id="mission-type" class="text-input">
+          <option value="daily">Daily Mission (Today's Mission)</option>
+          <option value="homework">Homework Assignment</option>
+        </select>
+        <label class="field-label">Upload Image (jpg, jpeg, png, gif)</label>
+        <input type="file" id="mission-image" class="text-input file-input" accept="image/jpeg,image/jpg,image/png,image/gif">
+        <div class="mission-image-preview parchment hidden" id="mission-image-preview">
+          <img id="mission-preview-img" alt="Mission preview">
+          <button type="button" class="btn btn-ghost btn-sm" id="remove-mission-image">Remove Image</button>
+        </div>
+        <label class="field-label">Reward</label>
+        <select id="mission-reward" class="text-input"></select>
+        <label class="field-label">Due Date</label>
+        <input type="date" id="mission-due-date" class="text-input">
+        <label class="field-label">Button Text (optional)</label>
+        <input type="text" id="mission-button-text" class="text-input" placeholder="Start Mission, Open Homework...">
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-ghost" data-close>Cancel</button>
+        <button class="btn btn-primary" id="publish-mission">Publish Mission</button>
+      </div>
+    </div>
+
+    <!-- Edit Student Modal -->
+    <div class="modal hidden" id="edit-student-modal">
+      <div class="modal-header">
+        <h3>Edit Student</h3>
+        <button class="modal-close" data-close>&times;</button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="edit-student-id">
+        <label class="field-label">Name</label>
+        <input type="text" id="edit-student-name" class="text-input">
+        <label class="field-label">Avatar</label>
+        <div class="avatar-picker" id="edit-student-avatars"></div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-ghost" data-close>Cancel</button>
+        <button class="btn btn-danger" id="delete-student-btn">Delete</button>
+        <button class="btn btn-ghost" id="reset-password-btn">Reset Password</button>
+        <button class="btn btn-primary" id="save-edit-student">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast notifications -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
